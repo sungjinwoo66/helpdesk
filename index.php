@@ -65,6 +65,7 @@ $ambil_data = mysqli_query($conn, "SELECT * FROM pengaduan ORDER BY id DESC");
             <th>No</th>
             <th>Nama Pelapor</th>
             <th>Laporan</th>
+            <th>Aksi</th>
         </tr>
         <?php $no = 1; 
         while ($row = mysqli_fetch_array($ambil_data)) { 
@@ -78,6 +79,7 @@ $ambil_data = mysqli_query($conn, "SELECT * FROM pengaduan ORDER BY id DESC");
                    onclick="return confirm('Apakah Anda yakin ingin menghapus laporan ini?')">
                     Hapus
                 </a>
+                <a href="edit.php?id=<?php echo $row["id"]; ?>">Edit</a>
             </td>
         </tr>
         <?php } ?>
