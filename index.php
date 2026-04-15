@@ -1,12 +1,21 @@
 <?php
+include 'koneksi.php'; // Mengambil kabel koneksi
+
 // Cek apakah tombol sudah ditekan
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
     // Ambil data dari form
     $nama = $_POST['nama'];
     $laporan = $_POST['laporan'];
 
+    $query = "INSERT INTO pengaduan (nama, laporan) VALUES ('$nama', '$laporan')";
+    if (mysqli_query($conn, $query)) {
+        // Data berhasil disimpan
+        echo "<div style='color: green;'><b>Sukses!</b> Laporan berhasil disimpan ke database.</div><hr>";
+    } else {
+        // Tampilkan pesan error jika terjadi kesalahan
+        echo "Error: " . $query . "<br>" . mysqli_error($conn);
+    }
     // Tampilkan pesan sukses
-    echo "<div style='color: green; font-weight: bold;'><b>Sukses!</b> Laporan dari <b>$nama</b> telah diterima: <i>$laporan</i></div><hr>";
 }
 ?>
 
